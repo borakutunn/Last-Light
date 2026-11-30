@@ -1,4 +1,4 @@
 {
   "name": "The Last Light",
-  "install": "set -euo pipefail\nif [ -d /agent/repos/Last-Light ]; then\n  cd /agent/repos/Last-Light\nfi\nif [ ! -f tools/setup.sh ]; then\n  echo \"error: tools/setup.sh is missing from $(pwd). Refusing to continue without the pinned Godot install.\" >&2\n  exit 1\nfi\nbash tools/setup.sh\n"
+  "install": "if [ -d /agent/repos/Last-Light ]; then cd /agent/repos/Last-Light || exit 1; fi\nbash tools/setup.sh\n"
 }

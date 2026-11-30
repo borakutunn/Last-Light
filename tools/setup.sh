@@ -150,21 +150,6 @@ install_windows_template() {
   echo "Installed ${template}."
 }
 
-link_editor() {
-  local editor="$1"
-  mkdir -p "${HOME}/.local/bin"
-  ln -sfn "$editor" "${HOME}/.local/bin/godot"
-  if [[ -w /usr/local/bin ]]; then
-    ln -sfn "$editor" /usr/local/bin/godot
-    echo "Linked /usr/local/bin/godot."
-  elif command -v sudo >/dev/null 2>&1 && sudo -n true >/dev/null 2>&1; then
-    sudo ln -sfn "$editor" /usr/local/bin/godot
-    echo "Linked /usr/local/bin/godot."
-  else
-    echo "note: /usr/local/bin is not writable here. tools/test.sh and tools/build.sh use the absolute editor path. ~/.local/bin/godot was linked."
-  fi
-}
-
 configure_git_identity() {
   local identity="${ROOT}/tools/git-identity.env"
   if [[ ! -f "$identity" ]]; then
@@ -204,11 +189,9 @@ download_verified \
 
 install_editor "$cache_dir"
 install_windows_template "$cache_dir"
-editor="$(godot_editor_path)"
-link_editor "$editor"
 
 echo "Ready."
 echo "  version: ${GODOT_VERSION_STRING}"
-echo "  editor: ${editor}"
+echo "  editor: $(godot_editor_path)"
 echo "  templates: $(godot_templates_dir)"
 echo "  cache: ${cache_dir}"
