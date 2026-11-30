@@ -1,0 +1,42 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/player/traveler_controller.gd" id="1_controller"]
+[ext_resource type="PackedScene" path="res://assets/character/traveler.glb" id="2_model"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_traveler"]
+radius = 0.32
+height = 1.79
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_camera"]
+radius = 0.25
+
+[node name="TravelerController" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 5
+floor_snap_length = 0.48
+floor_constant_speed = true
+script = ExtResource("1_controller")
+
+[node name="BodyCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.895, 0)
+shape = SubResource("CapsuleShape3D_traveler")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Traveler" parent="Visual" instance=ExtResource("2_model")]
+
+[node name="CameraPivot" type="Node3D" parent="."]
+position = Vector3(0, 1.55, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
+rotation = Vector3(-0.314159, 0, 0)
+shape = SubResource("SphereShape3D_camera")
+spring_length = 4.9
+margin = 0.1
+collision_mask = 1
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D"]
+current = true
+fov = 64.0
+near = 0.11
+far = 145.0
