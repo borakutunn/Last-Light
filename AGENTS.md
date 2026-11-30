@@ -8,6 +8,16 @@ Cursor Cloud and Codex Cloud will work sequentially on the same GitHub repositor
 
 Use `development` as the canonical working branch; reserve `main` for approved milestones. Start each task by checking the remote branch and reading this file, GAME_DESIGN.md and STATUS.md. Work from the latest appropriate commit. Preserve other agents' changes; never force-push or merge into main without explicit approval. If the cloud service requires a task branch, document the actual integration step rather than claiming development has been updated when it has not. Commit and push validated work within granted permissions. Report any blocked push, integration or CI step precisely.
 
+## Git identity
+
+The only author and committer is Bora Kutun <bora.kutun02@gmail.com>, recorded in `tools/git-identity.env`. `bash tools/setup.sh` applies it as repository-local `user.name` and `user.email` for a fresh checkout and for the Cursor Cloud install. Do not set `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, or `GIT_COMMITTER_EMAIL` to any other value.
+
+Before every commit and before every push, run `bash tools/check-git-identity.sh`. Do not commit or push when it fails. The GitHub Actions workflow checks the same identity on commits this repository can see. Do not add an automated agent name or email, a work identity, a contributor credit for an agent, or a `Co-authored-by` trailer.
+
+Cursor Cloud installs `prepare-commit-msg` and `commit-msg` hooks that append `Co-authored-by: Bora <borakutunn@users.noreply.github.com>`. This repository cannot disable those hooks. Setup leaves the platform `core.hooksPath` in place so the platform secret scan still runs. Do not add a second trailer. Do not rewrite published history to remove an existing trailer unless the cleanup plan in STATUS.md has been approved.
+
+Do not rewrite published history. Do not use filter-branch, rebase published commits, or force-push.
+
 ## Technical foundation
 
 - Godot 4, standard non-.NET build. Verify an official stable release at initialization, pin its exact version, and use matching export templates. No automatic upgrades.
