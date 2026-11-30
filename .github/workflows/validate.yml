@@ -1,0 +1,36 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches:
+      - development
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Import, smoke test, and Windows export
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install the pinned Godot editor and Windows export template
+        run: bash tools/setup.sh
+
+      - name: Import the project and run the headless smoke test
+        run: bash tools/test.sh
+
+      - name: Export the Windows x86-64 release
+        run: bash tools/build.sh
+
+      - name: Upload the Windows release
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: last-light-windows-x86_64
+          path: build/TheLastLight.exe
+          retention-days: 7
+          if-no-files-found: error

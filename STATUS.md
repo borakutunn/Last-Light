@@ -1,0 +1,55 @@
+# Status
+
+## Branch and checkpoint
+
+- Working branch for the project: `development`.
+- `origin/development` and `origin/main` are both `eab9f065cf80eff0e11971b42161f077a0cf9ccf`. Neither contains the Godot foundation.
+- The foundation is pull request https://github.com/borakutunn/Last-Light/pull/1, from `cursor/godot-foundation-5df0` into `development`. It is open and was not merged.
+- Nothing was force-pushed.
+
+## Completed
+
+- Godot 4.7.2 stable, standard non-.NET, is pinned in `tools/godot-pin.env`. Editor version string: `4.7.2.stable.official.ed1daf0bf`.
+- Matching export templates are the official `Godot_v4.7.2-stable_export_templates.tpz`. Setup installs `windows_release_x86_64.exe` and `version.txt` (`4.7.2.stable`).
+- The project uses the Compatibility renderer and treats untyped GDScript declarations as errors.
+- The runnable entry point is the temporary boot fixture at `tests/smoke_fixture.tscn`. It is not gameplay.
+- `tools/setup.sh`, `tools/test.sh`, and `tools/build.sh` are the shared commands.
+- `.github/workflows/validate.yml` runs those commands and uploads `build/TheLastLight.exe` for 7 days.
+- `.cursor/environment.json` runs `bash tools/setup.sh`. If `tools/setup.sh` is missing, that install exits 1. `tools/setup.sh` also exits 1 when the editor archive or the export-template archive required for installation is missing.
+
+## Verification
+
+Reviewed GitHub on 2026-11-30. `git ls-remote` showed `cursor/godot-foundation-5df0` at `ed7458754b8fd453840cbb2326dece260749072d`, matching the local branch before this fix. A fresh `git clone` of that commit from `https://github.com/borakutunn/Last-Light.git` was tested with empty `XDG_CACHE_HOME` and `XDG_DATA_HOME`, and with `PATH` limited to `/usr/bin:/bin`.
+
+| Check | Result |
+| --- | --- |
+| Official `SHA512-SUMS.txt` for 4.7.2-stable | Both pinned digests match the editor zip and the export-templates archive. |
+| `bash tools/setup.sh` on the fresh clone | Downloaded both archives, SHA-512 matched the pin, installed editor `4.7.2.stable.official.ed1daf0bf` and the Windows x86-64 release template. |
+| `bash tools/setup.sh` again | Cache hit after another SHA-512 check. |
+| `bash tools/test.sh` | `SMOKE_OK name=The Last Light renderer=gl_compatibility title=The Last Light`, after a headless import and a one-frame headless boot. |
+| `bash tools/build.sh` | `TheLastLight.exe`, 109142224 bytes, PE32+ x86-64. |
+| GitHub Actions artifact `last-light-windows-x86_64` | Present and not expired on run https://github.com/borakutunn/Last-Light/actions/runs/46485926788 (38935991 archived bytes). |
+| Install command with no `tools/setup.sh` | Exit 1: `tools/setup.sh is missing from <directory>. Refusing to continue without the pinned Godot install.` |
+| `tools/setup.sh` with no editor archive | Exit 1: `required editor archive is missing: <path>`. |
+| Setup, test, and build after re-extracting the verified archives | Passed again. Editor version remained `4.7.2.stable.official.ed1daf0bf`. Export remained 109142224 bytes, PE32+ x86-64. |
+
+Headless import is not a gameplay test.
+
+## Unresolved
+
+- `development` does not contain this milestone until pull request #1 is merged. This session did not merge it.
+- The saved Cursor environment `4dd21a64-ece6-11f1-a83f-1254d1a6b4db` does not point at `.cursor/environment.json`. A draft build of a non-default commit cannot be promoted, so the saved environment was not changed.
+- Cursor builds of the default branch use `main`, which does not contain these files.
+- Codex Cloud was not configured or run. The UI steps are in `README.md`.
+- The Windows executable was not launched. No Windows machine was available, and Wine was not used.
+- The drawn frame and integrated-GPU performance were not verified. An earlier graphical process on this pod reported Mesa llvmpipe, not a hardware GPU, and no frame was captured.
+
+## Decisions
+
+- 4.7.2-stable remains the pin. Godot 4.8 was at rc1 on 2026-11-30 and was not used.
+- A missing `tools/setup.sh`, editor archive, or export-template archive is an installation failure. Setup does not continue without the pinned engine.
+- The cloud task branch stays `cursor/godot-foundation-5df0`. `development` is the pull-request base.
+
+## Next bounded task
+
+Merge pull request #1 into `development` when it is accepted. Leave `main` unchanged until a milestone is explicitly approved for it. Gameplay remains out of scope.
