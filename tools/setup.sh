@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Download, verify, and install the pinned Godot editor and Windows export template.
 # Archives stay in the user cache. The editor and templates stay in the user data
-# directory. Nothing is written into the git checkout except by Godot itself when
-# a later command imports the project.
+# directory. Setup also applies the repository-local Git identity in
+# tools/git-identity.env. Nothing else is written into the tracked checkout.
 
 set -euo pipefail
 
@@ -165,6 +165,26 @@ link_editor() {
   fi
 }
 
+configure_git_identity() {
+  local identity="${ROOT}/tools/git-identity.env"
+  if [[ ! -f "$identity" ]]; then
+    die "required Git identity file is missing: ${identity}"
+  fi
+  # shellcheck source=git-identity.env
+  source "$identity"
+  if [[ -z "${IDENTITY_NAME:-}" || -z "${IDENTITY_EMAIL:-}" ]]; then
+    die "tools/git-identity.env must set IDENTITY_NAME and IDENTITY_EMAIL."
+  fi
+  if ! git -C "$ROOT" rev-parse --git-dir >/dev/null 2>&1; then
+    die "tools/setup.sh must run inside the Last-Light git checkout to set the Git identity."
+  fi
+  git -C "$ROOT" config --local user.name "$IDENTITY_NAME"
+  git -C "$ROOT" config --local user.email "$IDENTITY_EMAIL"
+  echo "Repository-local Git identity is ${IDENTITY_NAME} <${IDENTITY_EMAIL}>."
+  bash "${ROOT}/tools/check-git-identity.sh"
+}
+
+configure_git_identity
 ensure_commands
 
 cache_dir="$(godot_cache_dir)"

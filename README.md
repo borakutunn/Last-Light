@@ -22,7 +22,7 @@ bash tools/test.sh
 bash tools/build.sh
 ```
 
-`tools/setup.sh` checks each archive against the SHA-512 digest in `tools/godot-pin.env` before installing it. A cached file that does not match is deleted. A failed download or a mismatched download stops the script.
+`tools/setup.sh` checks each archive against the SHA-512 digest in `tools/godot-pin.env` before installing it. A cached file that does not match is deleted. A failed download or a mismatched download stops the script. The same command applies the Git identity in `tools/git-identity.env` as repository-local `user.name` and `user.email`, then refuses to continue when a new commit would use a different author or committer.
 
 `tools/test.sh` removes `.godot/`, imports the project headless, runs `tests/smoke.gd`, and boots the main scene for one frame under the headless display server. Headless import is not a gameplay test.
 

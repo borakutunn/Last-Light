@@ -3,9 +3,9 @@
 ## Branch and checkpoint
 
 - Working branch for the project: `development`.
-- `development` contains the Godot 4.7.2 foundation. That work landed in merge commit `28ab7b4e044251dc9018f68cc3d999e13e35830b` of pull request https://github.com/borakutunn/Last-Light/pull/1, which includes `07a91262719a1a0934b00baadf622e11eef2b39e`.
+- `origin/development` is `f6ca36c88806460f6803f41bcadfbdea6ec99434`. It contains the Godot 4.7.2 foundation.
 - `main` is still `eab9f065cf80eff0e11971b42161f077a0cf9ccf`, the initial commit. It does not contain the foundation.
-- Nothing was force-pushed. `main` was not updated.
+- Nothing was force-pushed. `main` was not updated. Published history was not rewritten.
 
 ## Completed
 
@@ -34,23 +34,20 @@ Reviewed GitHub on 2026-11-30. `git ls-remote` showed `cursor/godot-foundation-5
 | Setup, test, and build after re-extracting the verified archives | Passed again. Editor version remained `4.7.2.stable.official.ed1daf0bf`. Export remained 109142224 bytes, PE32+ x86-64. |
 | GitHub Actions `Validate` on `07a91262719a1a0934b00baadf622e11eef2b39e` | Passed: https://github.com/borakutunn/Last-Light/actions/runs/46490268606. |
 
-Headless import is not a gameplay test. `development` contains that foundation through the merge above. `main` does not.
+Headless import is not a gameplay test. `development` contains that foundation. `main` does not.
 
 ## Git identity
 
-Checked in this clone on 2026-11-30. `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, and `GIT_COMMITTER_EMAIL` were unset.
+The committed identity is `Bora Kutun <bora.kutun02@gmail.com>` in `tools/git-identity.env`. `bash tools/setup.sh` writes it to repository-local Git config and runs `bash tools/check-git-identity.sh`. A fresh checkout and the Cursor Cloud install both get it by running that setup. No separate manual `git config` step is required.
 
-- Repository-local `user.name` is `Bora Kutun`. Repository-local `user.email` is `bora.kutun02@gmail.com`. Both are in this clone's `.git/config`. They are not committed, so `development` does not receive that config from this change.
-- With those environment variables unset, the author and committer a new commit uses are both `Bora Kutun <bora.kutun02@gmail.com>`.
-- The cloud image's global Git config sets `user.name` to `Cursor Agent` and `user.email` to `cursoragent@cursor.com`. Repository-local config takes precedence in this clone.
-- A future commit can still record a different identity. `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, and `GIT_COMMITTER_EMAIL` override the repository config when they are set. A checkout without this local config, including GitHub Actions and a new clone, uses that environment's identity instead.
-- This cloud environment appends `Co-authored-by: Bora <borakutunn@users.noreply.github.com>` to commit messages. That trailer leaves the author and committer unchanged.
-- Searches for `mars` and `iaf` found no matches in tracked files or history. Published commits were not rewritten.
+The check fails when repository-local `user.name` or `user.email` is different, when `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, or `GIT_COMMITTER_EMAIL` is set to a different value, or when the effective author or committer a new commit would use is different. The Validate workflow runs the same comparison on pull-request commits and on non-merge commits pushed to `development`.
+
+The cloud image has its own global Git identity. Setup writes the repository-local identity, and the check stops a commit when that local identity is absent. Setup does not change `core.hooksPath`. Platform commit hooks can still append a `Co-authored-by` trailer, and replacing the hook path would disable the platform secret scan.
 
 ## Unresolved
 
-- The saved Cursor environment `4dd21a64-ece6-11f1-a83f-1254d1a6b4db` does not point at `.cursor/environment.json`. A draft build of a non-default commit cannot be promoted, so the saved environment was not changed.
-- Cursor builds of the default branch use `main`, which does not contain these files.
+- The saved Cursor environment `4dd21a64-ece6-11f1-a83f-1254d1a6b4db` still has no repository environment file (`environmentJsonPath` is null). A config-change snapshot, `bld-20261130-dc4ad974-18b2-4d1f-8e0e-87eb2c41ca6e`, succeeded after cloning `development` and running setup. This agent booted from the older snapshot `bld-20261130-a0653b21-e002-4379-8320-edb440397d54`, which cloned `main` and did not install Godot.
+- Builds of the repository default branch use `main`, which does not contain `.cursor/environment.json` or `tools/setup.sh`.
 - Codex Cloud was not configured or run. The UI steps are in `README.md`.
 - The Windows executable was not launched. No Windows machine was available, and Wine was not used.
 - The drawn frame and integrated-GPU performance were not verified. An earlier graphical process on this pod reported Mesa llvmpipe, not a hardware GPU, and no frame was captured.
@@ -63,4 +60,4 @@ Checked in this clone on 2026-11-30. `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT
 
 ## Next bounded task
 
-Leave `main` unchanged until a milestone is explicitly approved for it. Gameplay remains out of scope.
+Point the saved Cursor environment at `.cursor/environment.json`, or start a new agent from the succeeded config-change snapshot, and confirm that agent boots with the pinned editor. Leave `main` unchanged until a milestone is explicitly approved for it. Gameplay remains out of scope.
