@@ -12,9 +12,9 @@ Use `development` as the canonical working branch; reserve `main` for approved m
 
 The only author and committer is Bora Kutun <bora.kutun02@gmail.com>, recorded in `tools/git-identity.env`. `bash tools/setup.sh` applies it as repository-local `user.name` and `user.email` for a fresh checkout and for the Cursor Cloud install. Do not set `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, or `GIT_COMMITTER_EMAIL` to any other value.
 
-Before every commit and before every push, run `bash tools/check-git-identity.sh`. Do not commit or push when it fails. The GitHub Actions workflow checks the same identity on commits this repository can see. Do not add an automated agent name or email, a work identity, a contributor credit for an agent, or a `Co-authored-by` trailer.
+Before every commit and before every push, run `bash tools/check-git-identity.sh`. Do not commit or push when it fails. The GitHub Actions workflow checks the same identity on commits this repository can see. Do not add an automated name or email, a work identity, a contributor credit, or a `Co-authored-by` trailer.
 
-Cursor Cloud installs `prepare-commit-msg` and `commit-msg` hooks that append `Co-authored-by: Bora <borakutunn@users.noreply.github.com>`. This repository cannot disable those hooks. Setup leaves the platform `core.hooksPath` in place so the platform secret scan still runs. Do not add a second trailer. Do not rewrite published history to remove an existing trailer unless the cleanup plan in STATUS.md has been approved.
+Cursor Cloud installs `prepare-commit-msg` and `commit-msg` hooks that can append a `Co-authored-by` trailer. This repository cannot disable those hooks. Setup leaves `core.hooksPath` in place so the platform secret scan still runs. Do not add another trailer.
 
 Do not rewrite published history. Do not use filter-branch, rebase published commits, or force-push.
 
