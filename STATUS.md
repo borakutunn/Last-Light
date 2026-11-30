@@ -3,8 +3,8 @@
 ## Branch and checkpoint
 
 - Working branch for the project: `development`.
-- `development` was created from `main` at `eab9f065cf80eff0e11971b42161f077a0cf9ccf` if it did not already exist. That branch does not contain this milestone until the pull request is merged.
-- This milestone is committed on `cursor/godot-foundation-5df0` and opened as a pull request into `development`.
+- `development` was created from `main` at `eab9f065cf80eff0e11971b42161f077a0cf9ccf` and pushed. It does not contain this milestone until https://github.com/borakutunn/Last-Light/pull/1 is merged.
+- This milestone is commit `63309bb3bf72c81e325ca960d91f53bbcb0d4d06` on `cursor/godot-foundation-5df0`.
 - `main` was not updated. Nothing was force-pushed.
 
 ## Completed
@@ -27,6 +27,8 @@ Clean tree: the staged project files were archived to an empty directory. `XDG_C
 | `bash tools/setup.sh` (second run) | Used the cached archives after another SHA-512 check. Did not download again. |
 | `bash tools/test.sh` | Headless import finished, then `SMOKE_OK name=The Last Light renderer=gl_compatibility title=The Last Light`, then the main scene booted for one headless frame. |
 | `bash tools/build.sh` | Wrote `build/TheLastLight.exe`, 109142224 bytes, Windows MZ / PE32+ x86-64 header. |
+| GitHub Actions `Validate` | Passed on pull request #1: https://github.com/borakutunn/Last-Light/actions/runs/46485504953 |
+| Cursor draft build `bld-20261130-54066b76-f2f5-4432-bfab-6e07cc85083a` | Install exited 0. The log shows both archives downloaded, SHA-512 verified, and editor `4.7.2.stable.official.ed1daf0bf` installed. The build is a draft of this milestone commit. It was not activated, and a non-default ref cannot be promoted, so the saved environment is unchanged. |
 
 An untyped temporary script (`var value = 1`) failed to load with `Variable "value" has no static type. (Warning treated as error.)` The probe file was deleted.
 
@@ -37,12 +39,11 @@ Headless import is not a gameplay test.
 ## Unresolved
 
 - `development` does not contain this milestone until the pull request is merged. This session did not merge it.
-- The saved Cursor environment `4dd21a64-ece6-11f1-a83f-1254d1a6b4db` does not point at `.cursor/environment.json`. This session could not change that saved setting.
-- Cursor builds use the repository default branch, which is `main`. `main` does not contain `tools/setup.sh`.
+- The saved Cursor environment `4dd21a64-ece6-11f1-a83f-1254d1a6b4db` does not point at `.cursor/environment.json`. The draft build that ran setup cannot be promoted, and this session did not change the saved environment.
+- Cursor builds of the default branch use `main`. `main` does not contain `tools/setup.sh`.
 - Codex Cloud was not configured or run. The UI steps are in `README.md`.
 - The Windows executable was not launched. No Windows machine was available, and Wine was not used.
 - The drawn frame and integrated-GPU performance were not verified. The only graphics device observed was llvmpipe.
-- GitHub Actions has not been observed yet at the time of this checkpoint. The workflow is `Validate`.
 
 ## Decisions
 
