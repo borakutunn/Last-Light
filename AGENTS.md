@@ -1,12 +1,16 @@
 # The Last Light: Development Instructions
 
-## Shared source of truth
+## Development workflow
 
-Repository: https://github.com/borakutunn/Last-Light
+The shared repository is https://github.com/borakutunn/Last-Light. `development` is the canonical working branch. Cursor and Codex work sequentially. Finish the current task before handing the repository to the other agent.
 
-Cursor Cloud and Codex Cloud will work sequentially on the same GitHub repository, from different computers. Neither agent may depend on a local Godot installation on the user's machines. Keep all necessary code, assets, setup instructions and project decisions in the repository. Never put secrets, tokens or private credentials in Git.
+1. Fetch from `origin` and start each task from the latest `origin/development`. Read this file, `GAME_DESIGN.md`, and `STATUS.md`.
+2. Implement the requested changes and validate them with the pinned Godot toolchain. Run `bash tools/test.sh` and `bash tools/build.sh` to keep the automated tests and Windows export working.
+3. Update `STATUS.md` briefly with the outcome, verification, and any blocker. Commit and push directly to `development` when the platform supports it.
 
-Use `development` as the canonical working branch; reserve `main` for approved milestones. Start each task by checking the remote branch and reading this file, GAME_DESIGN.md and STATUS.md. Work from the latest appropriate commit. Preserve other agents' changes; never force-push or merge into main without explicit approval. If the cloud service requires a task branch, document the actual integration step rather than claiming development has been updated when it has not. Commit and push validated work within granted permissions. Report any blocked push, integration or CI step precisely.
+Use a temporary task branch only when the platform requires one or when isolating a risky experiment. Integrate validated work back into `development` and report the actual integration state. Never force-push or rewrite published history. Modifying `main` requires explicit approval.
+
+Keep code, assets, setup instructions, and project decisions in the repository. Cloud builds use the pinned toolchain and keep secrets and credentials out of Git.
 
 ## Git identity
 
@@ -15,8 +19,6 @@ The only author and committer is Bora Kutun <bora.kutun02@gmail.com>, recorded i
 Before every commit and before every push, run `bash tools/check-git-identity.sh`. Do not commit or push when it fails. The GitHub Actions workflow checks the same identity on commits this repository can see. Do not add an automated name or email, a work identity, a contributor credit, or a `Co-authored-by` trailer.
 
 Cursor Cloud installs `prepare-commit-msg` and `commit-msg` hooks that can append a `Co-authored-by` trailer. This repository cannot disable those hooks. Setup leaves `core.hooksPath` in place so the platform secret scan still runs. Do not add another trailer.
-
-Do not rewrite published history. Do not use filter-branch, rebase published commits, or force-push.
 
 ## Technical foundation
 
@@ -39,7 +41,7 @@ Use a minimal GitHub Actions workflow for headless import and validation, a smok
 
 For each task, validate the actual changes using the pinned engine. Headless import is not equivalent to a gameplay test. Report what was tested, what passed, and what could not be verified. Native builds should be downloadable without installing the editor. Graphical playtesting and integrated-GPU performance must be verified separately; do not infer them from headless CI.
 
-Keep README.md concise: prerequisites, exact setup/test/build commands, how to play the exported game, and Cursor/Codex environment setup. Keep STATUS.md current: canonical branch and checkpoint, completed work, test/build results, unresolved blockers, decisions and next bounded task. Record key architecture decisions there or in a small architecture note if needed. Avoid duplicate documentation.
+Keep `README.md` concise. Include prerequisites, setup and validation commands, how to play the export, and Cursor and Codex setup. Record material decisions and the next bounded task in `STATUS.md` when they change.
 
 ## Scope control
 
