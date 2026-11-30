@@ -40,11 +40,11 @@ The Validate workflow uploads the same file as the artifact `last-light-windows-
 
 ## Cursor Cloud
 
-`.cursor/environment.json` is the repository install configuration. The install command enters `/agent/repos/Last-Light` when that checkout exists, then runs `bash tools/setup.sh`. If `tools/setup.sh` is absent, the command prints a message and exits successfully, so a revision without the script does not fail the build.
+`.cursor/environment.json` is the repository install configuration. The install command enters `/agent/repos/Last-Light` when that checkout exists, then runs `bash tools/setup.sh`. If `tools/setup.sh` is absent, the command prints an error and exits with status 1. It does not continue without Godot.
 
 Cursor uses that file only when the saved environment's environment.json location points at it. The personal environment for this repository, [4dd21a64-ece6-11f1-a83f-1254d1a6b4db](https://cursor.com/dashboard/cloud-agents/environments/e/4dd21a64-ece6-11f1-a83f-1254d1a6b4db), has no repository environment file (`environmentJsonPath` is null). Open that environment and point its environment.json location at `.cursor/environment.json`. The [Cloud Agents settings](https://cursor.com/docs/cloud-agent/settings) page is where an environment shows whether it uses a snapshot or `.cursor/environment.json`, and where Update with Agent, New Setup Run, and Restore from version history are available. This session did not change the saved environment.
 
-[Cloud environment setup](https://cursor.com/docs/cloud-agent/setup) says builds use the default branch. This repository's default branch is `main`. This milestone is not merged into `main`, so a build of `main` does not contain `tools/setup.sh` and the install command skips Godot. The Cloud Agents base-branch setting controls the branch new agent pull requests fork from; leave it blank to keep using the repository default, or set it to `development` when that branch should be the fork point.
+[Cloud environment setup](https://cursor.com/docs/cloud-agent/setup) says builds use the default branch. This repository's default branch is `main`. `main` does not contain `.cursor/environment.json` or `tools/setup.sh` until a milestone is merged there. A checkout that has the environment file without `tools/setup.sh` fails installation. The Cloud Agents base-branch setting controls the branch new agent pull requests fork from; leave it blank to keep using the repository default, or set it to `development` when that branch should be the fork point.
 
 This run's pod reported unrestricted egress. That observation is only for this pod.
 

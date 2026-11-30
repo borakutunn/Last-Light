@@ -88,6 +88,9 @@ install_editor() {
     rm -f "$editor"
   fi
 
+  if [[ ! -s "$archive" ]]; then
+    die "required editor archive is missing: ${archive}"
+  fi
   echo "Extracting the Godot editor."
   unzip -q -o "$archive" "$GODOT_EDITOR_BINARY" -d "$install_dir"
   if [[ ! -f "$editor" ]]; then
@@ -112,6 +115,10 @@ install_windows_template() {
   if [[ -s "$template" && -f "$version_file" ]] && [[ "$(tr -d '\r\n' < "$version_file")" == "$GODOT_TEMPLATE_VERSION" ]]; then
     echo "Windows x86-64 release template ${GODOT_TEMPLATE_VERSION} is already installed."
     return 0
+  fi
+
+  if [[ ! -s "$archive" ]]; then
+    die "required export-template archive is missing: ${archive}"
   fi
 
   local tmp
