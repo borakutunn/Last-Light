@@ -36,6 +36,17 @@ Reviewed GitHub on 2026-11-30. `git ls-remote` showed `cursor/godot-foundation-5
 
 Headless import is not a gameplay test. `development` contains that foundation through the merge above. `main` does not.
 
+## Git identity
+
+Checked in this clone on 2026-11-30. `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, and `GIT_COMMITTER_EMAIL` were unset.
+
+- Repository-local `user.name` is `Bora Kutun`. Repository-local `user.email` is `bora.kutun02@gmail.com`. Both are in this clone's `.git/config`. They are not committed, so `development` does not receive that config from this change.
+- With those environment variables unset, the author and committer a new commit uses are both `Bora Kutun <bora.kutun02@gmail.com>`.
+- The cloud image's global Git config sets `user.name` to `Cursor Agent` and `user.email` to `cursoragent@cursor.com`. Repository-local config takes precedence in this clone.
+- A future commit can still record a different identity. `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, and `GIT_COMMITTER_EMAIL` override the repository config when they are set. A checkout without this local config, including GitHub Actions and a new clone, uses that environment's identity instead.
+- This cloud environment appends `Co-authored-by: Bora <borakutunn@users.noreply.github.com>` to commit messages. That trailer leaves the author and committer unchanged.
+- Searches for `mars` and `iaf` found no matches in tracked files or history. Published commits were not rewritten.
+
 ## Unresolved
 
 - The saved Cursor environment `4dd21a64-ece6-11f1-a83f-1254d1a6b4db` does not point at `.cursor/environment.json`. A draft build of a non-default commit cannot be promoted, so the saved environment was not changed.
