@@ -1,0 +1,5 @@
+# Godot import cache and local editor state
+.godot/
+
+# Native exports produced by tools/build.sh
+/build/

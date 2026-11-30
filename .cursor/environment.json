@@ -1,0 +1,4 @@
+{
+  "name": "The Last Light",
+  "install": "set -euo pipefail\n[ ! -d '/agent/repos/Last-Light' ] || cd '/agent/repos/Last-Light' || exit $?\nif [ -f tools/setup.sh ]; then\n  bash tools/setup.sh\nelse\n  echo 'tools/setup.sh is not in this checkout; Godot setup skipped.' >&2\nfi\n"
+}
